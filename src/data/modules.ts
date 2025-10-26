@@ -7,7 +7,7 @@ export interface Module {
 }
 
 export interface ContentItem {
-  type: 'text' | 'interactive_diagram' | 'interactive_example' | 'section' | 'code' | 'list';
+  type: 'text' | 'interactive_diagram' | 'interactive_example' | 'section' | 'code' | 'list' | 'visual_diagram';
   value?: string;
   description?: string;
   steps?: string[];
@@ -15,6 +15,7 @@ export interface ContentItem {
   code?: string;
   language?: string;
   items?: string[];
+  diagramType?: 'cloud-architecture' | 'docker-flow' | 'aws-services' | 'web-server' | 'network-topology' | 'aws-connections' | 'cloud-datacenter';
 }
 
 export const modules: Module[] = [
@@ -83,6 +84,18 @@ export const modules: Module[] = [
       {
         type: "section",
         heading: "☁️ Explore Cloud Models"
+      },
+      {
+        type: "visual_diagram",
+        diagramType: "cloud-architecture"
+      },
+      {
+        type: "section",
+        heading: "🏢 Cloud Datacenter Architecture"
+      },
+      {
+        type: "visual_diagram",
+        diagramType: "cloud-datacenter"
       },
       {
         type: "interactive_diagram",
@@ -230,6 +243,10 @@ export const modules: Module[] = [
       {
         type: "section",
         heading: "🔄 Docker Workflow"
+      },
+      {
+        type: "visual_diagram",
+        diagramType: "docker-flow"
       },
       {
         type: "interactive_diagram",
@@ -445,6 +462,10 @@ volumes:
         heading: "🔷 Core Services"
       },
       {
+        type: "visual_diagram",
+        diagramType: "aws-services"
+      },
+      {
         type: "interactive_diagram",
         description: "Explore AWS services - click EC2, S3, or Lambda for details",
         steps: [
@@ -502,6 +523,10 @@ volumes:
       {
         type: "section",
         heading: "🏗️ AWS Architecture Patterns"
+      },
+      {
+        type: "visual_diagram",
+        diagramType: "aws-connections"
       },
       {
         type: "text",
@@ -665,6 +690,10 @@ aws logs tail /aws/lambda/myFunction --follow`
       {
         type: "section",
         heading: "🔄 HTTP Request-Response"
+      },
+      {
+        type: "visual_diagram",
+        diagramType: "web-server"
       },
       {
         type: "interactive_diagram",
@@ -921,6 +950,10 @@ curl -L https://example.com`
       {
         type: "section",
         heading: "📡 Network Topology"
+      },
+      {
+        type: "visual_diagram",
+        diagramType: "network-topology"
       },
       {
         type: "interactive_diagram",
