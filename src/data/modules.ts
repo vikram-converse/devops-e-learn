@@ -7,7 +7,7 @@ export interface Module {
 }
 
 export interface ContentItem {
-  type: 'text' | 'interactive_diagram' | 'interactive_example' | 'section' | 'code' | 'list' | 'visual_diagram';
+  type: 'text' | 'interactive_diagram' | 'interactive_example' | 'section' | 'code' | 'list' | 'visual_diagram' | 'enhanced_diagram';
   value?: string;
   description?: string;
   steps?: string[];
@@ -15,7 +15,8 @@ export interface ContentItem {
   code?: string;
   language?: string;
   items?: string[];
-  diagramType?: 'cloud-architecture' | 'docker-flow' | 'aws-services' | 'web-server' | 'network-topology' | 'aws-connections' | 'cloud-datacenter';
+  diagramType?: 'cloud-architecture' | 'docker-flow' | 'aws-services' | 'web-server' | 'network-topology' | 'aws-connections' | 'cloud-datacenter' | 'cloud-service-models' | 'cloud-deployment-models' | 'aws-core-services';
+  enhancedData?: any;
 }
 
 export const modules: Module[] = [
@@ -67,44 +68,314 @@ export const modules: Module[] = [
       },
       {
         type: "section",
-        heading: "🔷 Cloud Service Models"
+        heading: "📋 Prerequisites"
       },
       {
-        type: "text",
-        value: "**IaaS (Infrastructure as a Service)** - Rent IT infrastructure: servers, VMs, storage, and networks. You manage OS, apps, and data. Examples: AWS EC2, Google Compute Engine, Azure VMs."
-      },
-      {
-        type: "text",
-        value: "**PaaS (Platform as a Service)** - Platform for developing and deploying apps without managing infrastructure. Provider handles servers, storage, networking. Examples: Heroku, Google App Engine, AWS Elastic Beanstalk."
-      },
-      {
-        type: "text",
-        value: "**SaaS (Software as a Service)** - Complete software delivered over internet. Provider manages everything. Examples: Gmail, Salesforce, Microsoft 365, Dropbox, Slack."
-      },
-      {
-        type: "section",
-        heading: "☁️ Explore Cloud Models"
-      },
-      {
-        type: "visual_diagram",
-        diagramType: "cloud-architecture"
-      },
-      {
-        type: "section",
-        heading: "🏢 Cloud Datacenter Architecture"
-      },
-      {
-        type: "visual_diagram",
-        diagramType: "cloud-datacenter"
-      },
-      {
-        type: "interactive_diagram",
-        description: "Click each cloud model to explore Public, Private, and Hybrid clouds",
-        steps: [
-          "Step 1: Click on a cloud model to see its characteristics",
-          "Step 2: View real-world examples of each model",
-          "Step 3: Compare pros and cons to understand use cases"
+        type: "list",
+        items: [
+          "Basic understanding of computers and internet",
+          "Familiarity with software applications",
+          "No prior cloud experience required",
+          "Willingness to learn new concepts"
         ]
+      },
+      {
+        type: "section",
+        heading: "🔷 Cloud Service Models - Interactive Guide"
+      },
+      {
+        type: "enhanced_diagram",
+        diagramType: "cloud-service-models",
+        description: "Click each service model to explore detailed information, examples, and use cases",
+        enhancedData: {
+          models: [
+            {
+              id: "iaas",
+              name: "IaaS",
+              fullName: "Infrastructure as a Service",
+              icon: "server",
+              color: "blue",
+              description: "Rent IT infrastructure: servers, VMs, storage, and networks",
+              responsibility: "You manage: OS, runtime, middleware, applications, data",
+              provider: "Provider manages: virtualization, servers, storage, networking",
+              examples: [
+                { name: "AWS EC2", description: "Virtual servers with full OS control" },
+                { name: "Google Compute Engine", description: "Scalable virtual machines" },
+                { name: "Azure Virtual Machines", description: "Windows/Linux VMs in cloud" },
+                { name: "DigitalOcean Droplets", description: "Simple cloud servers" }
+              ],
+              useCases: [
+                "Web hosting with custom configurations",
+                "Development and testing environments",
+                "Big data analysis requiring specific OS",
+                "Legacy application migration"
+              ],
+              pros: [
+                "Complete control over infrastructure",
+                "Can install any software",
+                "Flexible scaling options",
+                "Cost-effective for large workloads"
+              ],
+              cons: [
+                "Requires technical expertise",
+                "You handle security and updates",
+                "More management overhead",
+                "Longer setup time"
+              ],
+              pricing: {
+                model: "Pay-per-hour/minute",
+                factors: ["CPU cores", "RAM", "Storage", "Network usage"],
+                example: "t3.micro: $0.0104/hour (~$7.50/month)"
+              },
+              gettingStarted: [
+                "Choose cloud provider (AWS, Azure, GCP)",
+                "Select instance type based on needs",
+                "Configure security groups/firewall",
+                "Launch instance and connect via SSH/RDP",
+                "Install required software and applications"
+              ]
+            },
+            {
+              id: "paas",
+              name: "PaaS",
+              fullName: "Platform as a Service",
+              icon: "layers",
+              color: "green",
+              description: "Platform for developing and deploying apps without managing infrastructure",
+              responsibility: "You manage: applications and data only",
+              provider: "Provider manages: runtime, middleware, OS, virtualization, servers, storage, networking",
+              examples: [
+                { name: "Heroku", description: "Deploy apps with git push" },
+                { name: "Google App Engine", description: "Serverless app platform" },
+                { name: "AWS Elastic Beanstalk", description: "Easy app deployment" },
+                { name: "Vercel", description: "Frontend deployment platform" }
+              ],
+              useCases: [
+                "Web application development",
+                "API development and deployment",
+                "Rapid prototyping",
+                "Microservices architecture"
+              ],
+              pros: [
+                "Focus on code, not infrastructure",
+                "Built-in scaling and load balancing",
+                "Integrated development tools",
+                "Faster time to market"
+              ],
+              cons: [
+                "Less control over environment",
+                "Vendor lock-in potential",
+                "Limited customization options",
+                "May be more expensive for simple apps"
+              ],
+              pricing: {
+                model: "Pay for resources used",
+                factors: ["App instances", "Database usage", "Add-ons"],
+                example: "Heroku: $7/month per dyno + database costs"
+              },
+              gettingStarted: [
+                "Choose PaaS provider",
+                "Create account and new app",
+                "Connect code repository",
+                "Configure environment variables",
+                "Deploy with automatic builds"
+              ]
+            },
+            {
+              id: "saas",
+              name: "SaaS",
+              fullName: "Software as a Service",
+              icon: "cloud",
+              color: "purple",
+              description: "Complete software delivered over internet - ready to use",
+              responsibility: "You manage: your data and user access only",
+              provider: "Provider manages: everything else - applications, data, runtime, middleware, OS, virtualization, servers, storage, networking",
+              examples: [
+                { name: "Gmail", description: "Email service" },
+                { name: "Salesforce", description: "CRM platform" },
+                { name: "Microsoft 365", description: "Office productivity suite" },
+                { name: "Slack", description: "Team communication" },
+                { name: "Dropbox", description: "File storage and sharing" }
+              ],
+              useCases: [
+                "Email and communication",
+                "Customer relationship management",
+                "Document collaboration",
+                "Project management",
+                "Accounting and finance"
+              ],
+              pros: [
+                "No installation or maintenance",
+                "Access from anywhere",
+                "Automatic updates",
+                "Lower upfront costs"
+              ],
+              cons: [
+                "No customization options",
+                "Data stored with provider",
+                "Ongoing subscription costs",
+                "Internet dependency"
+              ],
+              pricing: {
+                model: "Monthly/annual subscription",
+                factors: ["Number of users", "Feature tiers", "Storage limits"],
+                example: "Microsoft 365: $6-22/user/month"
+              },
+              gettingStarted: [
+                "Choose software that meets your needs",
+                "Sign up for account",
+                "Configure user accounts and permissions",
+                "Import existing data if needed",
+                "Train users on the platform"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        type: "section",
+        heading: "🌐 Cloud Deployment Models - Interactive Guide"
+      },
+      {
+        type: "enhanced_diagram",
+        diagramType: "cloud-deployment-models",
+        description: "Explore Public, Private, and Hybrid cloud deployment strategies",
+        enhancedData: {
+          models: [
+            {
+              id: "public",
+              name: "Public Cloud",
+              icon: "globe",
+              color: "blue",
+              description: "Cloud services offered over public internet, available to anyone",
+              characteristics: [
+                "Shared infrastructure among multiple tenants",
+                "Managed by third-party cloud provider",
+                "Accessed via internet",
+                "Pay-as-you-go pricing model"
+              ],
+              examples: [
+                { name: "AWS", description: "Amazon Web Services - largest provider" },
+                { name: "Microsoft Azure", description: "Enterprise-focused cloud platform" },
+                { name: "Google Cloud", description: "Strong in AI/ML and data analytics" },
+                { name: "IBM Cloud", description: "Hybrid and enterprise solutions" }
+              ],
+              pros: [
+                "Lower costs - no hardware investment",
+                "High scalability and reliability",
+                "No maintenance required",
+                "Global availability",
+                "Latest technology and features"
+              ],
+              cons: [
+                "Less control over infrastructure",
+                "Security concerns for sensitive data",
+                "Compliance challenges",
+                "Internet dependency",
+                "Potential vendor lock-in"
+              ],
+              bestFor: [
+                "Startups and small businesses",
+                "Development and testing",
+                "Web applications",
+                "Backup and disaster recovery",
+                "Seasonal workloads"
+              ],
+              security: {
+                level: "Shared responsibility model",
+                details: "Provider secures infrastructure, you secure your data and applications"
+              }
+            },
+            {
+              id: "private",
+              name: "Private Cloud",
+              icon: "shield",
+              color: "green",
+              description: "Dedicated cloud infrastructure for single organization",
+              characteristics: [
+                "Dedicated resources for one organization",
+                "Can be on-premises or hosted",
+                "Greater control and customization",
+                "Higher security and compliance"
+              ],
+              examples: [
+                { name: "VMware vSphere", description: "On-premises virtualization platform" },
+                { name: "OpenStack", description: "Open-source cloud platform" },
+                { name: "AWS Outposts", description: "AWS infrastructure on-premises" },
+                { name: "Azure Stack", description: "Azure services on-premises" }
+              ],
+              pros: [
+                "Complete control over infrastructure",
+                "Enhanced security and privacy",
+                "Compliance with regulations",
+                "Customizable to specific needs",
+                "Predictable performance"
+              ],
+              cons: [
+                "Higher upfront costs",
+                "Requires technical expertise",
+                "Limited scalability",
+                "Maintenance responsibility",
+                "Longer deployment time"
+              ],
+              bestFor: [
+                "Large enterprises",
+                "Highly regulated industries",
+                "Organizations with sensitive data",
+                "Companies with specific compliance needs",
+                "Predictable workloads"
+              ],
+              security: {
+                level: "Full control",
+                details: "Organization manages all security aspects"
+              }
+            },
+            {
+              id: "hybrid",
+              name: "Hybrid Cloud",
+              icon: "shuffle",
+              color: "purple",
+              description: "Combination of public and private clouds working together",
+              characteristics: [
+                "Mix of public and private infrastructure",
+                "Data and applications can move between clouds",
+                "Unified management across environments",
+                "Flexible resource allocation"
+              ],
+              examples: [
+                { name: "AWS Hybrid", description: "Connect on-premises to AWS" },
+                { name: "Azure Arc", description: "Manage resources across environments" },
+                { name: "Google Anthos", description: "Modernize apps anywhere" },
+                { name: "IBM Cloud Pak", description: "Containerized software solutions" }
+              ],
+              pros: [
+                "Best of both worlds",
+                "Flexibility in deployment",
+                "Cost optimization opportunities",
+                "Gradual cloud migration",
+                "Disaster recovery options"
+              ],
+              cons: [
+                "Complex management",
+                "Integration challenges",
+                "Higher complexity",
+                "Potential security gaps",
+                "Requires expertise in both models"
+              ],
+              bestFor: [
+                "Organizations in cloud transition",
+                "Variable workloads",
+                "Disaster recovery strategies",
+                "Compliance with data locality",
+                "Legacy system integration"
+              ],
+              security: {
+                level: "Shared approach",
+                details: "Requires careful security planning across environments"
+              }
+            }
+          ]
+        }
       },
       {
         type: "section",
@@ -459,20 +730,209 @@ volumes:
       },
       {
         type: "section",
-        heading: "🔷 Core Services"
+        heading: "📋 Prerequisites"
       },
       {
-        type: "visual_diagram",
-        diagramType: "aws-services"
-      },
-      {
-        type: "interactive_diagram",
-        description: "Explore AWS services - click EC2, S3, or Lambda for details",
-        steps: [
-          "Step 1: Click service to see purpose",
-          "Step 2: View use cases",
-          "Step 3: Learn pricing models"
+        type: "list",
+        items: [
+          "Basic understanding of cloud computing concepts",
+          "Familiarity with web applications and servers",
+          "No prior AWS experience required",
+          "Access to AWS Free Tier account (recommended)"
         ]
+      },
+      {
+        type: "section",
+        heading: "🔷 Core AWS Services - Interactive Guide"
+      },
+      {
+        type: "enhanced_diagram",
+        diagramType: "aws-core-services",
+        description: "Click each AWS service to explore detailed information, use cases, and pricing",
+        enhancedData: {
+          services: [
+            {
+              id: "ec2",
+              name: "EC2",
+              fullName: "Elastic Compute Cloud",
+              icon: "server",
+              color: "orange",
+              description: "Virtual servers in the cloud - rent computing power on-demand",
+              category: "Compute",
+              keyFeatures: [
+                "Choose from 400+ instance types",
+                "Scale up or down in minutes",
+                "Pay only for what you use",
+                "Global availability in 30+ regions"
+              ],
+              useCases: [
+                { name: "Web Applications", description: "Host websites and web apps with auto-scaling" },
+                { name: "Batch Processing", description: "Run large-scale data processing jobs" },
+                { name: "Development & Testing", description: "Spin up environments quickly" },
+                { name: "High Performance Computing", description: "Scientific computing and simulations" }
+              ],
+              pricing: {
+                model: "Pay per hour/second",
+                factors: ["Instance type", "Region", "Operating system", "Storage"],
+                examples: [
+                  "t3.micro: $0.0104/hour (Free Tier eligible)",
+                  "m5.large: $0.096/hour",
+                  "c5.xlarge: $0.192/hour"
+                ]
+              },
+              gettingStarted: [
+                "Sign up for AWS Free Tier account",
+                "Launch EC2 instance from AWS Console",
+                "Choose Amazon Linux 2 AMI",
+                "Select t3.micro instance type",
+                "Configure security group (allow SSH)",
+                "Connect using SSH key pair"
+              ],
+              bestPractices: [
+                "Use IAM roles instead of access keys",
+                "Enable detailed monitoring",
+                "Regular security updates",
+                "Use Auto Scaling for high availability",
+                "Tag resources for cost tracking"
+              ]
+            },
+            {
+              id: "s3",
+              name: "S3",
+              fullName: "Simple Storage Service",
+              icon: "database",
+              color: "green",
+              description: "Object storage service - store and retrieve any amount of data",
+              category: "Storage",
+              keyFeatures: [
+                "99.999999999% (11 9's) durability",
+                "Unlimited storage capacity",
+                "Multiple storage classes for cost optimization",
+                "Built-in security and compliance features"
+              ],
+              useCases: [
+                { name: "Static Website Hosting", description: "Host HTML, CSS, JS files directly" },
+                { name: "Data Backup & Archive", description: "Secure backup with lifecycle policies" },
+                { name: "Content Distribution", description: "Store media files for global access" },
+                { name: "Data Lakes", description: "Store structured and unstructured data" }
+              ],
+              pricing: {
+                model: "Pay for storage used + requests",
+                factors: ["Storage amount", "Storage class", "Requests", "Data transfer"],
+                examples: [
+                  "Standard: $0.023/GB/month",
+                  "Infrequent Access: $0.0125/GB/month",
+                  "Glacier: $0.004/GB/month"
+                ]
+              },
+              gettingStarted: [
+                "Create S3 bucket with unique name",
+                "Configure bucket permissions and policies",
+                "Upload files via console or CLI",
+                "Set up lifecycle policies for cost optimization",
+                "Enable versioning for data protection",
+                "Configure CloudFront for global distribution"
+              ],
+              bestPractices: [
+                "Enable versioning for important data",
+                "Use lifecycle policies to reduce costs",
+                "Encrypt sensitive data at rest",
+                "Monitor access with CloudTrail",
+                "Use presigned URLs for temporary access"
+              ]
+            },
+            {
+              id: "lambda",
+              name: "Lambda",
+              fullName: "AWS Lambda",
+              icon: "zap",
+              color: "blue",
+              description: "Serverless compute - run code without managing servers",
+              category: "Compute",
+              keyFeatures: [
+                "No server management required",
+                "Automatic scaling from zero to thousands",
+                "Pay only for compute time used",
+                "Supports multiple programming languages"
+              ],
+              useCases: [
+                { name: "API Backends", description: "Build REST APIs with API Gateway" },
+                { name: "Data Processing", description: "Process files uploaded to S3" },
+                { name: "Scheduled Tasks", description: "Run cron jobs without servers" },
+                { name: "Real-time Stream Processing", description: "Process Kinesis or DynamoDB streams" }
+              ],
+              pricing: {
+                model: "Pay per request + compute time",
+                factors: ["Number of requests", "Duration", "Memory allocated"],
+                examples: [
+                  "First 1M requests/month: Free",
+                  "Additional requests: $0.20 per 1M",
+                  "Compute: $0.0000166667 per GB-second"
+                ]
+              },
+              gettingStarted: [
+                "Create Lambda function in AWS Console",
+                "Choose runtime (Python, Node.js, Java, etc.)",
+                "Write or upload your code",
+                "Configure triggers (API Gateway, S3, etc.)",
+                "Set memory and timeout limits",
+                "Test function and monitor with CloudWatch"
+              ],
+              bestPractices: [
+                "Keep functions small and focused",
+                "Use environment variables for configuration",
+                "Optimize memory allocation for cost",
+                "Handle errors gracefully",
+                "Use layers for shared dependencies"
+              ]
+            },
+            {
+              id: "rds",
+              name: "RDS",
+              fullName: "Relational Database Service",
+              icon: "database",
+              color: "purple",
+              description: "Managed relational databases - MySQL, PostgreSQL, Oracle, SQL Server",
+              category: "Database",
+              keyFeatures: [
+                "Automated backups and patching",
+                "Multi-AZ deployment for high availability",
+                "Read replicas for scaling",
+                "Point-in-time recovery"
+              ],
+              useCases: [
+                { name: "Web Applications", description: "Traditional RDBMS for web apps" },
+                { name: "E-commerce", description: "Transaction processing systems" },
+                { name: "Analytics", description: "Data warehousing and reporting" },
+                { name: "Enterprise Apps", description: "ERP and CRM systems" }
+              ],
+              pricing: {
+                model: "Pay for instance + storage",
+                factors: ["Instance class", "Storage type", "Backup storage", "Data transfer"],
+                examples: [
+                  "db.t3.micro: $0.017/hour",
+                  "db.m5.large: $0.192/hour",
+                  "Storage: $0.115/GB/month"
+                ]
+              },
+              gettingStarted: [
+                "Choose database engine (MySQL, PostgreSQL, etc.)",
+                "Select instance class and storage",
+                "Configure VPC and security groups",
+                "Set up automated backups",
+                "Create database and connect from application",
+                "Monitor performance with CloudWatch"
+              ],
+              bestPractices: [
+                "Use Multi-AZ for production workloads",
+                "Enable automated backups",
+                "Monitor database performance",
+                "Use read replicas for read-heavy workloads",
+                "Encrypt sensitive data"
+              ]
+            }
+          ]
+        }
       },
       {
         type: "section",

@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { InteractiveDiagram } from "@/components/ui/interactive-diagram";
 import { InteractiveExample } from "@/components/ui/interactive-example";
 import { VisualDiagram } from "@/components/ui/visual-diagram";
+import { EnhancedDiagram } from "@/components/ui/enhanced-diagram";
 import { Quiz } from "@/components/ui/quiz";
 import { ModuleSidebar } from "@/components/ui/module-sidebar";
 
@@ -66,6 +67,8 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
                       return <VisualDiagram key={index} type={item.diagramType!} />;
                     case "interactive_diagram":
                       return <InteractiveDiagram key={index} description={item.description!} steps={item.steps!} />;
+                    case "enhanced_diagram":
+                      return <EnhancedDiagram key={index} diagramType={item.diagramType!} description={item.description!} enhancedData={item.enhancedData} />;
                     case "interactive_example":
                       return <InteractiveExample key={index} description={item.description!} />;
                     default:
