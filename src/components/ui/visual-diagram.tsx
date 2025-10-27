@@ -3,7 +3,7 @@
 import { Cloud, Server, Database, Layers, Network, Box, Container, Globe, Lock, Zap, HardDrive, Cpu, Share2, GitBranch, Activity } from 'lucide-react';
 
 interface VisualDiagramProps {
-  type: 'cloud-architecture' | 'docker-flow' | 'aws-services' | 'web-server' | 'network-topology' | 'aws-connections' | 'cloud-datacenter';
+  type: 'cloud-architecture' | 'docker-flow' | 'aws-services' | 'web-server' | 'network-topology' | 'aws-connections' | 'cloud-datacenter' | 'cloud-service-models' | 'cloud-deployment-models' | 'aws-core-services';
 }
 
 export function VisualDiagram({ type }: VisualDiagramProps) {
@@ -13,6 +13,7 @@ export function VisualDiagram({ type }: VisualDiagramProps) {
     case 'docker-flow':
       return <DockerFlowDiagram />;
     case 'aws-services':
+    case 'aws-core-services':
       return <AWSServicesDiagram />;
     case 'web-server':
       return <WebServerDiagram />;
@@ -22,6 +23,10 @@ export function VisualDiagram({ type }: VisualDiagramProps) {
       return <AWSConnectionsDiagram />;
     case 'cloud-datacenter':
       return <CloudDatacenterDiagram />;
+    case 'cloud-service-models':
+      return <CloudArchitectureDiagram />;
+    case 'cloud-deployment-models':
+      return <CloudArchitectureDiagram />;
     default:
       return null;
   }
